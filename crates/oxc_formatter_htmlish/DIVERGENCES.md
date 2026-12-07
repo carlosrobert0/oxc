@@ -1304,7 +1304,7 @@ One right after the tag name (`<div // c`) moves to its own line, as after any o
 ## angular-i18n-content-as-written
 
 - Why: semantics (Angular's message ID hashes a message as written: an `i18n` element's content, an `i18n-x` value, an ICU expression; angular/angular#13114, prettier/prettier#8338, oxc-project/oxc#29059)
-- Pin: `tests/fixtures/angular/angular-i18n-content-as-written.component.html`
+- Pin: `tests/fixtures/angular/angular-i18n-content-as-written.component.html`, `tests/fixtures/angular/angular-i18n-borrowed-closing-end.component.html`
 - Conformance:
   - `externals/prettier/angular/angular/attributes.component.html`
   - `externals/prettier/angular/icu-expression/*`
@@ -1347,6 +1347,8 @@ So does an attribute's value marked by `i18n-x` (`i18n-title` for `title`), its 
 and an ICU expression (`{count, plural, …}`), which is a message of its own outside an `i18n` element.
 The `i18n` value itself prints as written: its meaning (`meaning|`) is hashed into the ID too;
 its description is not, but is the text the extraction gives translators, in the same value.
+A last child's `>` the element borrows prints on a line of its own, without the whitespace before it in the child's tag (`</a⏎  >`, `<b⏎/>`):
+that whitespace is no message text, and kept before the line break it would grow on every pass (oxc-project/oxc#30951).
 
 ## angular-non-bindable-attributes-as-written
 

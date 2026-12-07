@@ -96,9 +96,13 @@ pub fn write_element<'a>(t: &'a Tree<'a>, id: NodeId, f: &mut HtmlishFormatter<'
     };
 
     // Angular's `i18n`: the content as written in place of the children (DIVERGENCES.md#angular-i18n-content-as-written);
-    // a line break only before a borrowed marker, which is outside the content (`⏎>text`, `text</span⏎>`)
+    // a line break only before a borrowed marker, which is outside the content (`⏎>text`, `text</span⏎>`);
+    // the whitespace before the last child's borrowed `>` (`</a⏎  >`) is its tag's, where that line break goes
     if t.keeps_angular_content(id) {
-        let content = node_content(t, id);
+        let mut content = node_content(t, id);
+        if item.borrows.last_child_closing_end {
+            content = content.trim_ascii_end();
+        }
         let opening = opening_end_borrowed(t, id).then_some(soft_line_break());
         // `<pre>` keeps `</pre>` whole, as its children do
         let closing = (!item.pre_like
